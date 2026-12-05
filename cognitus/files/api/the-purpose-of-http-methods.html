@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> The purpose of HTTP methods </title>
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../index.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="corporate-nav">
+            <div class="nav-container">
+                <div class="title-header">
+                    <h1 class="title"> The purpose of HTTP methods </h1>
+                    <p class="subtitle"> 
+                        The purpose of HTTP methods is to tell a server what action the client wants to perform on a resource through an HTTP request.
+                        <p>In REST API development, HTTP methods define how you interact with data stored on a server or database.</p>
+                        <p>For example, when your React Native or React.js application communicates with a Node.js backend, HTTP methods tell the backend whether you want to retrieve, create, update, or delete data.</p>    
+                    </p>
+                </div>        
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2> 1. Common HTTP methods </h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>HTTP Method</th>
+                        <th>Purpose</th>
+                        <th>CRUD Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GET</td>
+                        <td>Retrieve or read data</td>
+                        <td>Read</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>Create new data</td>
+                        <td>Create</td>
+                    </tr>
+                    <tr>
+                        <td>PUT</td>
+                        <td>Replace an existing resource</td>
+                        <td>Update</td>
+                    </tr>
+                    <tr>
+                        <td>PATCH</td>
+                        <td>Partially update an existing resource</td>
+                        <td>Update</td>
+                    </tr>
+                    <tr>
+                        <td>DELETE</td>
+                        <td>Delete a resource</td>
+                        <td>Delete</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>1. Common HTTP methods</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>HTTP Method</th>
+                        <th>Purpose</th>
+                        <th>CRUD Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GET</td>
+                        <td>Retrieve or read data</td>
+                        <td>Read</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>Create new data</td>
+                        <td>Create</td>
+                    </tr>
+                    <tr>
+                        <td>PUT</td>
+                        <td>Replace an existing resource</td>
+                        <td>Update</td>
+                    </tr>
+                    <tr>
+                        <td>PATCH</td>
+                        <td>Partially update an existing resource</td>
+                        <td>Update</td>
+                    </tr>
+                    <tr>
+                        <td>DELETE</td>
+                        <td>Delete a resource</td>
+                        <td>Delete</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>2. Practical REST API examples</h2>
+            <p>Imagine you're developing a Contact Management System like Castanet.</p>
+            <p>Your API endpoint is:</p>
+            <pre><code>
+https://api.example.com/contacts
+            </code></pre>
+            <h2>GET – Retrieve contacts</h2>
+            <pre><code>
+GET /contacts
+            </code></pre>
+            <p>Returns a list of contacts.</p>
+        </section>
+
+        <section>
+            <h2>POST – Create a contact</h2>
+            <pre><code>
+POST /contacts
+            </code></pre>
+            <p>Request body:</p>
+            <pre><code>
+{
+    "name": "John",
+    "email": "john@example.com"
+}
+            </code></pre>
+            <p>Creates a new contact.</p>
+        </section>
+
+        <section>
+            <h2>PUT – Replace a contact</h2>
+            <pre><code>
+PUT /contacts/123
+            </code></pre>
+            <p>Request body:</p>
+            <pre><code>
+{
+    "name": "John Smith",
+    "email": "johnsmith@example.com"
+}
+            </code></pre>
+            <p>Replaces the existing contact representation.</p>
+        </section>
+
+        <section>
+            <h2>PATCH – Partially update a contact</h2>
+            <pre><code>
+PATCH /contacts/123
+            </code></pre>
+            <p>Request body:</p>
+            <pre><code>
+{
+    "name": "John Smith"
+}
+            </code></pre>
+            <p>Updates only the contact's name.</p>
+        </section>
+
+        <section>
+            <h2>DELETE – Remove a contact</h2>
+            <pre><code>
+DELETE /contacts/123
+            </code></pre>
+            <p>Deletes the contact with ID 123.</p>
+        </section>
+
+        <section>
+            <h2>3. How HTTP methods work in Node.js and Express</h2>
+            <p>Here's an example of defining REST API routes:</p>
+            <pre><code>
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+// GET
+app.get('/contacts', getContacts);
+
+// POST
+app.post('/contacts', createContact);
+
+// PUT
+app.put('/contacts/:id', updateContact);
+
+// PATCH
+app.patch('/contacts/:id', updateContactPartially);
+
+// DELETE
+app.delete('/contacts/:id', deleteContact);
+
+app.listen(3000);
+            </code></pre>
+            <p>Each HTTP method maps to a specific Express route handler, where you implement the business logic and database operations.</p>
+        </section>
+
+        <section>
+            <h2>4. Important HTTP concepts</h2>
+            <p>There are also important differences between HTTP methods:</p>
+            <ul>
+                <li>GET: Should not modify server data.</li>
+                <li>POST: Generally used to create resources or trigger operations.</li>
+                <li>PUT: Idempotent — repeating the same request should produce the same resulting resource state.</li>
+                <li>PATCH: Used for partial modifications.</li>
+                <li>DELETE: Idempotent — repeating a deletion should leave the resource deleted.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Interview question: Why do we use HTTP methods in REST APIs?</h2>
+            <p>A good interview answer:</p>
+            <p>"HTTP methods define the type of operation a client wants to perform on a server resource. In REST API development, we use GET to retrieve data, POST to create resources, PUT or PATCH to update resources, and DELETE to remove resources. They provide a standardized way for frontend applications and backend services to communicate and follow REST architectural principles."</p>
+            <p>My recommendation: When studying REST API development, understand the relationship between HTTP methods, HTTP status codes, request headers, request bodies, and REST endpoints. These are fundamental concepts for a Node.js full-stack developer.</p>
+        </section>
+
+        <section>
+            <p>Not exactly. HTTP methods are part of the HTTP request's semantics, not metadata itself.</p>
+            <p>However, they are sometimes considered part of the request's control information because they describe the intended action.</p>
+            <p>Let's distinguish them:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>HTTP component</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTTP component</td>
+                        <td>Purpose</td>
+                        <td>Example</td>
+                    </tr>
+                    <tr>
+                        <td>HTTP Method</td>
+                        <td>Defines the requested action</td>
+                        <td>GET, POST, PUT</td>
+                    </tr>
+                    <tr>
+                        <td>URL / Endpoint</td>
+                        <td>Identifies the resource</td>
+                        <td>/contacts/123</td>
+                    </tr>
+                    <tr>
+                        <td>Headers</td>
+                        <td>Provide request metadata</td>
+                        <td>Content-Type, Authorization</td>
+                    </tr>
+                    <tr>
+                        <td>Body</td>
+                        <td>Contains the data being sent</td>
+                        <td>JSON contact information</td>
+                    </tr>
+                    <tr>
+                        <td>Status Code</td>
+                        <td>Indicates the server's response result</td>
+                        <td>200, 201, 404</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Example HTTP request</h2>
+            <pre><code>
+POST /contacts HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+Authorization: Bearer token123
+
+{
+  "name": "John",
+  "email": "john@example.com"
+}
+            </code></pre>
+            <p>Breaking it down:</p>
+            <ul>
+                <li>POST — tells the server what operation to perform.</li>
+                <li>/contacts — identifies the resource.</li>
+                <li>Content-Type — metadata describing the request body format.</li>
+                <li>Authorization — metadata used for authentication.</li>
+                <li>JSON body — contains the actual contact data.</li>
+            </ul>
+
+            <p>Key takeaway:</p>
+            <ul>
+                <li>HTTP method = intended action.</li>
+                <li>HTTP headers = metadata about the request.</li>
+                <li>HTTP body = actual payload or data.</li>
+            </ul>
+            <p>Think of it this way: the method tells the server what to do, while the headers provide additional information about how to interpret or process the request.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="copyright">
+            &copy; <span id="year"></span> Aether Corp. All rights reserved.
+        </p>
+    </footer>
+</body>
+</html>

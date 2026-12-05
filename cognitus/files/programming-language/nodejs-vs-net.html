@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Node.js vs .NET: What's the Difference? </title>
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../index.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="corporate-nav">
+            <div class="nav-container">
+                <div class="title-header">
+                    <h1 class="title"> Node.js vs .NET: What's the Difference? </h1>
+                    <p class="subtitle"> 
+                        Node.js and .NET are both backend technologies used to build server-side applications, REST APIs, web services, and enterprise systems. However, they use different programming languages, architectures, and development ecosystems.
+                        <p>The biggest difference is that Node.js primarily uses JavaScript, while .NET primarily uses C#.</p>    
+                    </p>
+                </div>        
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2> 1. Side-by-side comparison </h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Node.js</th>
+                        <th>.NET</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Language</td>
+                        <td>JavaScript / TypeScript</td>
+                        <td>C# (primarily)</td>
+                    </tr>
+                    <tr>
+                        <td>Runtime</td>
+                        <td>V8 JavaScript Engine</td>
+                        <td>.NET Runtime</td>
+                    </tr>
+                    <tr>
+                        <td>Framework</td>
+                        <td>Express.js, NestJS, Fastify</td>
+                        <td>ASP.NET Core</td>
+                    </tr>
+                    <tr>
+                        <td>Architecture</td>
+                        <td>Event-driven, non-blocking I/O</td>
+                        <td>Multi-threaded, asynchronous</td>
+                    </tr>
+                    <tr>
+                        <td>Performance</td>
+                        <td>Excellent for I/O-heavy applications</td>
+                        <td>Excellent for I/O and CPU-intensive workloads</td>
+                    </tr>
+                    <tr>
+                        <td>API development</td>
+                        <td>Express.js, NestJS</td>
+                        <td>ASP.NET Core Web API</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>MongoDB, PostgreSQL, MySQL</td>
+                        <td>SQL Server, PostgreSQL, MongoDB</td>
+                    </tr>
+                    <tr>
+                        <td>Cloud</td>
+                        <td>AWS, Azure, Google Cloud</td>
+                        <td>Azure, AWS, Google Cloud</td>
+                    </tr>
+                    <tr>
+                        <td>Typing</td>
+                        <td>Dynamic (JavaScript), static (TypeScript)</td>
+                        <td>Static</td>
+                    </tr>
+                    <tr>
+                        <td>Enterprise adoption</td>
+                        <td>Very popular</td>
+                        <td>Very popular</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>2. Architecture</h2>
+            <p>Node.js architecture</p>
+            <img src="../../images/nodejs-system.png" />
+            <ul>
+                <li>Uses an event loop.</li>
+                <li>Handles asynchronous operations without blocking the main JavaScript thread.</li>
+                <li>Uses callbacks, Promises, and async/await.</li>
+                <li>Particularly effective for APIs, real-time applications, and I/O-heavy workloads.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>.NET architecture</h2>
+            <img src="../../images/asp-net-core-middleware.png" />
+            <ul>
+                <li>Uses the .NET runtime.</li>
+                <li>Supports multithreading and asynchronous programming.</li>
+                <li>Uses async/await, Tasks, and thread pools.</li>
+                <li>Particularly effective for enterprise applications, complex business logic, and high-performance services.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Code comparison</h2>
+            <p>Let's compare how both technologies implement a simple REST API endpoint.</p>
+            <p>Node.js with Express.js</p>
+            <pre><code>
+const express = require('express');
+const app = express();
+
+app.get('/users', async (req, res) => {
+    const users = await User.find();
+    res.json(users);
+});
+
+app.listen(3000);
+            </code></pre>
+            <p>C# with ASP.NET Core</p>
+            <pre><code>
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/users", async () =>
+{
+    var users = await userService.GetUsersAsync();
+    return Results.Ok(users);
+});
+
+app.Run();
+            </code></pre>
+
+            <p>Both implementations:</p>
+            <ul>
+                <li>Define an HTTP GET endpoint.</li>
+                <li>Retrieve users asynchronously.</li>
+                <li>Return JSON responses.</li>
+                <li>Can connect to databases and other services.</li>
+            </ul>
+            <p>The main difference is the language, framework conventions, and underlying runtime.</p>
+        </section>
+
+        <section>
+            <h2>4. Which is better for different applications?</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application</th>
+                        <th>Better fit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>REST APIs</td>
+                        <td>Both</td>
+                    </tr>
+                    <tr>
+                        <td>Real-time chat applications</td>
+                        <td>Node.js</td>
+                    </tr>
+                    <tr>
+                        <td>Microservices</td>
+                        <td>Both</td>
+                    </tr>
+                    <tr>
+                        <td>Enterprise management systems</td>
+                        <td>.NET</td>
+                    </tr>
+                    <tr>
+                        <td>E-commerce platforms</td>
+                        <td>Both</td>
+                    </tr>
+                    <tr>
+                        <td>Financial systems</td>
+                        <td>.NET is a common choice</td>
+                    </tr>
+                    <tr>
+                        <td>AI API integration</td>
+                        <td>Both</td>
+                    </tr>
+                    <tr>
+                        <td>CPU-intensive processing</td>
+                        <td>.NET often has an advantage</td>
+                    </tr>
+                    <tr>
+                        <td>Serverless applications</td>
+                        <td>Both</td>
+                    </tr>
+                    <tr>
+                        <td>React / React Native backends</td>
+                        <td>Node.js is convenient</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>These are general preferences, not limitations. Both platforms can handle these workloads.</p>
+        </section>
+
+        <section>
+            <h2>5. Mapping your existing Node.js knowledge to .NET</h2>
+            <p>If you're already familiar with Node.js, Express.js, MongoDB, and AWS Lambda, many backend concepts transfer directly.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Node.js</th>
+                        <th>.NET equivalent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>JavaScript / TypeScript</td>
+                        <td>C#</td>
+                    </tr>
+                    <tr>
+                        <td>Node.js</td>
+                        <td>.NET Runtime</td>
+                    </tr>
+                    <tr>
+                        <td>Express.js</td>
+                        <td>ASP.NET Core</td>
+                    </tr>
+                    <tr>
+                        <td>Express Router</td>
+                        <td>Controllers / Minimal APIs</td>
+                    </tr>
+                    <tr>
+                        <td>Middleware</td>
+                        <td>ASP.NET Core Middleware</td>
+                    </tr>
+                    <tr>
+                        <td>npm</td>
+                        <td>NuGet</td>
+                    </tr>
+                    <tr>
+                        <td>Mongoose</td>
+                        <td>Entity Framework Core / MongoDB Driver</td>
+                    </tr>
+                    <tr>
+                        <td>async/await</td>
+                        <td>async/await</td>
+                    </tr>
+                    <tr>
+                        <td>Dependency injection</td>
+                        <td>Built-in DI container</td>
+                    </tr>
+                    <tr>
+                        <td>JWT authentication</td>
+                        <td>ASP.NET Core Authentication</td>
+                    </tr>
+                    <tr>
+                        <td>Environment variables</td>
+                        <td>appsettings.json / Environment variables</td>
+                    </tr>
+                    <tr>
+                        <td>AWS Lambda</td>
+                        <td>AWS Lambda for .NET</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>An especially useful comparison is Express.js versus ASP.NET Core. Both support routing, middleware, authentication, dependency injection patterns, and REST API development.</p>
+        </section>
+
+        <section>
+            <h2>6. My recommendation</h2>
+            <p>Since you've worked with Node.js, Express.js, MongoDB, AWS Lambda, and serverless architecture on Castanet, I would recommend learning C# and ASP.NET Core as your next backend technology.</p>
+            <p>You already understand many fundamental backend concepts:</p>
+            <ul>
+                <li>REST API architecture</li>
+                <li>HTTP methods and status codes</li>
+                <li>Authentication and authorization</li>
+                <li>Database operations and aggregation</li>
+                <li>Middleware and request handling</li>
+                <li>Asynchronous programming</li>
+                <li>Cloud deployment</li>
+                <li>Logging and error handling</li>
+            </ul>
+            <p>You don't need to start backend development from zero.</p>
+        </section>
+
+        <section>
+            <h2>Suggested learning roadmap:</h2>
+            <ol>
+                <li>
+                    C# fundamentals <br/>
+                    Classes, structs, interfaces, inheritance, generics, LINQ, and collections.
+                </li>
+                <li>
+                    ASP.NET Core <br />
+                    Controllers, Minimal APIs, routing, middleware, and dependency injection.
+                </li>
+                <li>
+                    Database integration <br />
+                    Entity Framework Core, SQL Server, and MongoDB integration.
+                </li>
+                <li>
+                    Authentication <br />
+                    JWT, ASP.NET Core Identity, authorization, and role-based access.
+                </li>
+                <li>
+                    Cloud deployment <br />
+                    Deploy ASP.NET Core APIs using AWS or Azure.
+                </li>
+            </ol>
+            <p>Useful official resource: Microsoft ASP.NET Core documentation.</p>
+            <p>My final take: Node.js is a strong choice for JavaScript-based full-stack development and serverless applications. .NET is an excellent addition if you want to expand into enterprise backend development, especially companies using Microsoft technologies.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="copyright">
+            &copy; <span id="year"></span> Aether Corp. All rights reserved.
+        </p>
+    </footer>
+</body>
+</html>

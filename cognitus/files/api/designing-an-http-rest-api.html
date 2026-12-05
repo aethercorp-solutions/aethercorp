@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Designing an HTTP REST API </title>
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../index.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="corporate-nav">
+            <div class="nav-container">
+                <div class="title-header">
+                    <h1 class="title"> Designing an HTTP REST API </h1>
+                    <p class="subtitle"> 
+                        Designing an HTTP REST API means defining how clients (web applications, mobile apps, or other services) communicate with your backend through standardized HTTP methods, URLs, request parameters, and responses.
+                        <p>Since you're working with Node.js, Express.js, MongoDB, and AWS Lambda, I'll use that stack for the examples.</p>    
+                    </p>
+                </div>        
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2> 1. Understand REST API fundamentals </h2>
+            <p>REST (Representational State Transfer) is an architectural style for designing web APIs.</p>
+            <p>A REST API generally follows these principles:</p>
+            <ol>
+                <li>Use resources to represent application data.</li>
+                <li>Use HTTP methods to perform operations.</li>
+                <li>Use meaningful and consistent URL structures.</li>
+                <li>Return standardized HTTP status codes.</li>
+                <li>Keep requests stateless.</li>
+                <li>Use JSON for request and response data.</li>
+            </ol>
+            <p>For example, imagine you're developing a Contact Management System.</p>
+            <p>Your main resource is contacts.</p>
+        </section>
+
+        <section>
+            <h2>2. Design your API endpoints</h2>
+            <p>Use nouns instead of verbs in endpoint URLs.</p>
+            <p>For example:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>HTTP Method</th>
+                        <th>Endpoint</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/contacts</td>
+                        <td>Get all contacts</td>
+                    </tr>
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/contacts/:id</td>
+                        <td>Get one contact</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>/api/contacts</td>
+                        <td>Create a contact</td>
+                    </tr>
+                    <tr>
+                        <td>PUT</td>
+                        <td>/api/contacts/:id</td>
+                        <td>Replace a contact</td>
+                    </tr>
+                    <tr>
+                        <td>PATCH</td>
+                        <td>/api/contacts/:id</td>
+                        <td>Update specific fields</td>
+                    </tr>
+                    <tr>
+                        <td>DELETE</td>
+                        <td>/api/contacts/:id</td>
+                        <td>Delete a contact</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Notice that we use the same resource URL but different HTTP methods.</p>
+            <p>This is one of the fundamental REST design patterns.</p>
+        </section>
+
+        <section>
+            <h2>3. Understand HTTP methods</h2>
+            <p>GET</p>
+            <p>Retrieve existing information.</p>
+            <pre><code>
+GET /api/contacts/123
+            </code></pre>
+
+            <p>POST</p>
+            <p>Create a new resource.</p>
+            <pre><code>
+POST /api/contacts
+            </code></pre>
+
+            <p>PUT</p>
+            <p>Replace an existing resource.</p>
+            <pre><code>
+PUT /api/contacts/123
+            </code></pre>
+
+            <p>PATCH</p>
+            <p>Update specific properties.</p>
+            <pre><code>
+PATCH /api/contacts/123
+            </code></pre>
+
+            <p>DELETE</p>
+            <p>Delete an existing resource.</p>
+            <pre><code>
+DELETE /api/contacts/123
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>4. Define request and response structures</h2>
+            <p>A good API should have consistent request and response formats.</p>
+            <p>Example: Create Contact</p>
+            <p>Request:</p>
+            <pre><code>
+POST /api/contacts
+Content-Type: application/json
+Authorization: Bearer <token>
+            </code></pre>
+            <p>Request body:</p>
+            <pre><code>
+{
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john@example.com",
+    "phone": "+639171234567"
+}
+            </code></pre>
+            <p>Response:</p>
+            <pre><code>
+{
+    "success": true,
+    "message": "Contact created successfully",
+    "data": {
+        "_id": "123456",
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john@example.com"
+    }
+}
+            </code></pre>
+            <p>This structure makes your API predictable and easier to consume from React, React Native, Flutter, or native iOS applications.</p>
+        </section>
+
+        <section>
+            <h2>5. Use appropriate HTTP status codes</h2>
+            <p>HTTP status codes communicate the result of an API request.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Meaning</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>200</td>
+                        <td>OK</td>
+                        <td>Successful GET or update</td>
+                    </tr>
+                    <tr>
+                        <td>201</td>
+                        <td>Created</td>
+                        <td>Successfully created contact</td>
+                    </tr>
+                    <tr>
+                        <td>204</td>
+                        <td>No Content</td>
+                        <td>Successful deletion</td>
+                    </tr>
+                    <tr>
+                        <td>400</td>
+                        <td>Bad Request</td>
+                        <td>Invalid request data</td>
+                    </tr>
+                    <tr>
+                        <td>401</td>
+                        <td>Unauthorized</td>
+                        <td>Missing or invalid authentication</td>
+                    </tr>
+                    <tr>
+                        <td>403</td>
+                        <td>Forbidden</td>
+                        <td>Insufficient permissions</td>
+                    </tr>
+                    <tr>
+                        <td>404</td>
+                        <td>Not Found</td>
+                        <td>Contact doesn't exist</td>
+                    </tr>
+                    <tr>
+                        <td>409</td>
+                        <td>Conflict</td>
+                        <td>Duplicate email</td>
+                    </tr>
+                    <tr>
+                        <td>422</td>
+                        <td>Unprocessable Entity</td>
+                        <td>Validation failure</td>
+                    </tr>
+                    <tr>
+                        <td>500</td>
+                        <td>Internal Server Error</td>
+                        <td>Unexpected backend error</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Example error response:</p>
+            <pre><code>
+{
+    "success": false,
+    "message": "Contact not found",
+    "statusCode": 404
+}
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>6. Design your backend architecture</h2>
+            <p>For Node.js and Express.js, I recommend separating your application into layers.</p>
+            <pre><code>
+Client Application
+React Native / React / Flutter / iOS
+            </code></pre>
+
+            <pre><code>
+HTTP REST API
+Express.js Routes
+            </code></pre>
+
+            <pre><code>
+Middleware
+Authentication / Validation / Error Handling
+            </code></pre>
+
+            <pre><code>
+Controller
+Handles HTTP requests and responses
+            </code></pre>
+
+            <pre><code>
+Service Layer
+Business logic and application workflows
+            </code></pre>
+
+            <pre><code>
+Repository / Model
+MongoDB database operations
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>A possible project structure:</h2>
+            <pre><code>
+src/
+├── routes/
+│   └── contact.routes.js
+├── controllers/
+│   └── contact.controller.js
+├── services/
+│   └── contact.service.js
+├── repositories/
+│   └── contact.repository.js
+├── models/
+│   └── contact.model.js
+├── middleware/
+│   ├── auth.middleware.js
+│   ├── validation.middleware.js
+│   └── error.middleware.js
+└── app.js
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>7. Example implementation using Express.js</h2>
+            <p>Route</p>
+            <pre><code>
+router.post(
+  "/contacts",
+  authenticate,
+  contactController.createContact
+);
+            </code></pre>
+            <p>Controller</p>
+            <pre><code>
+exports.createContact = async (req, res, next) => {
+    try {
+        const contact = await contactService.createContact(
+        req.body,
+        req.user.id
+        );
+    
+        return res.status(201).json({
+        success: true,
+        message: "Contact created",
+        data: contact
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+            </code></pre>
+            <p>Service</p>
+            <pre><code>
+exports.createContact = async (data, userId) => {
+    if (!data.firstName || !data.email) {
+        throw new Error("Required fields are missing");
+    }
+    
+    return await Contact.create({
+        ...data,
+        userId
+    });
+};
+            </code></pre>
+            <p>Model</p>
+            <pre><code>
+const mongoose = require("mongoose");
+
+const contactSchema = new mongoose.Schema({
+  firstName: {
+    type: String,
+    required: true
+  },
+  lastName: String,
+  email: {
+    type: String,
+    required: true
+  },
+  phone: String,
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    required: true
+  }
+});
+
+module.exports = mongoose.model(
+  "Contact",
+  contactSchema
+);
+            </code></pre>
+            <p>For production, also implement schema validation, duplicate handling, centralized error handling, and ownership checks. Avoid returning raw internal errors to clients.</p>
+        </section>
+
+        <section>
+            <h2>8. Advanced REST API design considerations</h2>
+            <p>When designing APIs for production applications, consider these additional areas:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>API Versioning</td>
+                        <td>Maintain compatibility between API versions</td>
+                    </tr>
+                    <tr>
+                        <td>Pagination</td>
+                        <td>Handle large datasets efficiently</td>
+                    </tr>
+                    <tr>
+                        <td>Filtering</td>
+                        <td>Retrieve records based on conditions</td>
+                    </tr>
+                    <tr>
+                        <td>Sorting</td>
+                        <td>Organize returned records</td>
+                    </tr>
+                    <tr>
+                        <td>Authentication</td>
+                        <td>Verify user identity</td>
+                    </tr>
+                    <tr>
+                        <td>Authorization</td>
+                        <td>Control access to resources</td>
+                    </tr>
+                    <tr>
+                        <td>Rate Limiting</td>
+                        <td>Prevent API abuse</td>
+                    </tr>
+                    <tr>
+                        <td>Validation</td>
+                        <td>Ensure valid request data</td>
+                    </tr>
+                    <tr>
+                        <td>Idempotency</td>
+                        <td>Prevent duplicate operations on retries</td>
+                    </tr>
+                    <tr>
+                        <td>Documentation</td>
+                        <td>Help developers integrate your API</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>For example:</p>
+            <pre><code>
+GET /api/v1/contacts?page=1&limit=20&sort=createdAt&order=desc
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>9. How this applies to AWS Lambda</h2>
+            <p>Since you have worked with AWS Lambda and Serverless Framework, your architecture can look like this:</p>
+            <pre><code>
+React Native / Web Client
+            </code></pre>
+            <pre><code>
+Amazon API Gateway
+HTTP endpoints and routing
+            </code></pre>
+            <pre><code>
+AWS Lambda
+Node.js / Express.js application
+            </code></pre>
+            <pre><code>
+MongoDB Atlas
+Data persistence
+            </code></pre>
+            <p>This is similar to the architecture you used in Castanet.</p>
+        </section>
+
+        <section>
+            <h2>10. Interview knowledge: What makes a good REST API?</h2>
+            <p>
+                I start by identifying the application's resources and defining their relationships. Then I design resource-based endpoints using standard HTTP methods such as GET, POST, PUT, PATCH, and DELETE. I establish consistent request and response structures, appropriate HTTP status codes, and API versioning. I also implement authentication, authorization, input validation, error handling, pagination, and logging. On the backend, I separate routing, controllers, services, and database operations to maintain clean architecture, scalability, and maintainability.
+            </p>
+            <p>My recommendation: Master resource modeling, HTTP methods, status codes, middleware, and layered architecture. These are fundamental skills for designing REST APIs regardless of whether you use Node.js, .NET, Java Spring Boot, or another backend framework.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="copyright">
+            &copy; <span id="year"></span> Aether Corp. All rights reserved.
+        </p>
+    </footer>
+</body>
+</html>
